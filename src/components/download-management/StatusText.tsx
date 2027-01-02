@@ -10,14 +10,14 @@ export interface StatusTextProps {
 
 export const StatusText: React.FC<StatusTextProps> = ({ task }) => {
   const [text, className] = R.cond<[DownloadTask], string[]>([
-    [R.propEq('waiting', 'status'), R.always(['🟡等待中', 'text-gray-500'])],
-    [R.propEq('active', 'status'), R.always(['▶︎下载中', ''])],
+    [R.propEq('waiting', 'status'), R.always(['🟡等待中', 'text-sp-muted'])],
+    [R.propEq('active', 'status'), R.always(['▶︎下载中', 'text-sp-primary'])],
     [
       R.propEq('error', 'status'),
-      (task) => [`❌️下载错误：${task.error || '未知原因'}`, 'text-red-500'],
+      (task) => [`❌️下载错误：${task.error || '未知原因'}`, 'text-red-400'],
     ],
-    [R.propEq('paused', 'status'), R.always(['⏸︎已暂停', 'text-yellow-500'])],
-    [R.propEq('complete', 'status'), R.always(['✅︎已完成', 'text-green-500'])],
+    [R.propEq('paused', 'status'), R.always(['⏸︎已暂停', 'text-yellow-400'])],
+    [R.propEq('complete', 'status'), R.always(['✅︎已完成', 'text-green-400'])],
     [R.T, R.always(['未知状态'])],
   ])(task);
 

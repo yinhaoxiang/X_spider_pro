@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 import { FollowingCache } from '../interfaces/FollowingCache';
 import { FollowingChange } from '../interfaces/FollowingChange';
 import { FollowingUser } from '../interfaces/FollowingUser';
+import { getActiveAccountScope } from './accounts';
 import { createTauriFileStorage } from './persist/tauri-file-storage';
 
 const MAX_HISTORY_ITEMS = 500;
@@ -75,8 +76,9 @@ export const useFollowingStore = create(
     }),
     {
       name: 'following',
-      storage: createTauriFileStorage(),
+      storage: createTauriFileStorage(getActiveAccountScope),
       version: 2,
+      skipHydration: true,
       migrate: (persistedState) =>
         ({
           ...((persistedState ?? {}) as Partial<FollowingStore>),

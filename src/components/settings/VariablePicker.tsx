@@ -10,7 +10,7 @@ export const VariablePicker: React.FC = () => {
     <section
       id="file-name-template-input-variables"
       aria-label="可用变量"
-      className="text-xs bg-gray-100 rounded-sm p-3 text-gray-800 mb-3"
+      className="text-xs bg-sp-surface-2 border border-sp-border rounded-md p-3 text-sp-text mb-3"
     >
       <details>
         <summary>

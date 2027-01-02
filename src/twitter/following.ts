@@ -1,7 +1,7 @@
 import { request } from '../ipc/network';
 import { FollowingUser } from '../interfaces/FollowingUser';
 import { useAppStateStore } from '../stores/app-state';
-import { parseCookie } from '../utils/cookie';
+import { parseOwnerIdFromCookie } from '../utils/cookie';
 import { getAccountInfo, getCommonHeaders, getUser } from './api';
 
 const HOST = 'x.com';
@@ -205,15 +205,8 @@ export async function getFollowingOwnerId(): Promise<string> {
   if (!cookieString) {
     throw new FollowingApiError('请先设置 Cookie', 'auth');
   }
-  const twid = parseCookie(cookieString)['twid'];
-  if (twid) {
-    try {
-      const id = decodeURIComponent(twid).replace(/^u=/, '').trim();
-      if (id) return id;
-    } catch {
-      // twid 编码异常时回退到账号信息查询
-    }
-  }
+  const twidOwnerId = parseOwnerIdFromCookie(cookieString);
+  if (twidOwnerId) return twidOwnerId;
   const accountInfo = await getAccountInfo(cookieString);
   const user = await getUser(accountInfo.screenName);
   if (!user?.id) {

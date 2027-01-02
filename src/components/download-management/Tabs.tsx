@@ -42,7 +42,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs }) => {
           <li key={tab.name} className="w-">
             <div className="relative">
               {tab.name === currentTab && (
-                <div className="absolute w-full h-2 rounded-full bg-ant-color-primary left-0 bottom-0" />
+                <div className="absolute w-full h-2 rounded-full bg-ant-color-primary sp-glow left-0 bottom-0" />
               )}
               <button
                 aria-selected={tab.name === currentTab}
@@ -50,7 +50,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs }) => {
                 onClick={() => setCurrentTab(tab.name)}
                 className={clsx(
                   'bg-transparent text-xl relative transition-colors hover:text-ant-color-primary',
-                  tab.name === currentTab && 'font-bold !text-black',
+                  tab.name === currentTab && 'font-bold !text-sp-text',
                 )}
               >
                 {tab.name}

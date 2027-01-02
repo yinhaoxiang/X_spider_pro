@@ -24,7 +24,7 @@ export const GridViewItemActions: React.FC<GridViewItemActionsProps> = ({
           HTMLAnchorElement | HTMLButtonElement
         > = {
           className:
-            'block w-full bg-transparent border-[1px] rounded-full text-white py-1 text-center transition-colors hover:bg-white hover:text-black focus:bg-white focus:text-black',
+            'block w-full bg-transparent border-[1px] border-sp-border-strong rounded-full text-white py-1 text-center transition-colors hover:bg-sp-primary hover:text-sp-bg focus:bg-sp-primary focus:text-sp-bg',
           onClick: action.onClick,
         };
 

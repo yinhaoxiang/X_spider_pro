@@ -43,6 +43,7 @@ export const useAppStateStore = create(
       name: 'app-state',
       storage: createTauriFileStorage(),
       version: 2,
+      skipHydration: true,
       migrate: (persistedState) => {
         // 移除已废弃的更新检查字段，避免旧配置浅合并回来
         const state = { ...((persistedState ?? {}) as any) };

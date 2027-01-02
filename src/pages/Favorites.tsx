@@ -9,6 +9,10 @@ import { App, Avatar, Button, Checkbox, Input, Modal, Space } from 'antd';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { PageHeader } from '../components/PageHeader';
 import {
+  beginAccountBoundOperation,
+  endAccountBoundOperation,
+} from '../utils/account-guard';
+import {
   FavoriteBatchBar,
   BatchProgress,
 } from '../components/favorites/FavoriteBatchBar';
@@ -379,17 +383,17 @@ export const Favorites: React.FC = () => {
                 </p>
               )}
               {summary.insufficient && (
-                <p className="text-red-500">
+                <p className="text-red-400">
                   目标磁盘剩余空间不足，迁移可能失败并自动回滚。
                 </p>
               )}
               {planError && (
-                <p className="text-red-500">
+                <p className="text-red-400">
                   无法读取本地目录信息，暂不可迁移：{planError}
                 </p>
               )}
               {hasActive && (
-                <p className="text-orange-500">
+                <p className="text-orange-400">
                   有下载任务进行中，暂不可迁移本地目录。
                 </p>
               )}
@@ -777,6 +781,7 @@ export const Favorites: React.FC = () => {
     batchStopRef.current = false;
     setBatchRunning(true);
     setBatchProgress({ total: targets.length, current: 0 });
+    beginAccountBoundOperation();
 
     try {
       for (let i = 0; i < targets.length; i++) {
@@ -807,6 +812,7 @@ export const Favorites: React.FC = () => {
       setBatchRunning(false);
       setBatchProgress(undefined);
       batchStopRef.current = false;
+      endAccountBoundOperation();
     }
   };
 
@@ -831,10 +837,10 @@ export const Favorites: React.FC = () => {
     return (
       <li
         key={favorite.id}
-        className={`bg-white border-[1px] rounded-md p-4 ${
+        className={`sp-panel p-4 ${
           selectedIds.has(favorite.id)
-            ? 'border-blue-400 bg-blue-50/30'
-            : 'border-gray-300'
+            ? 'border-sp-border-strong bg-sp-primary-soft'
+            : ''
         }`}
       >
         <div className="flex items-center gap-3 min-w-0 flex-wrap">
@@ -846,7 +852,7 @@ export const Favorites: React.FC = () => {
           <div className="min-w-0 flex-1">
             <p className="font-bold truncate">
               {favorite.name || '未知用户'}
-              <span className="text-gray-400 font-normal">
+              <span className="text-sp-muted font-normal">
                 {' '}
                 @{favorite.screenName}
               </span>
@@ -867,7 +873,7 @@ export const Favorites: React.FC = () => {
               {effective?.source === 'folder' && effective.folderName && (
                 <span
                   className={`ml-1 ${
-                    effective.unmigrated ? 'text-orange-500' : 'text-blue-500'
+                    effective.unmigrated ? 'text-orange-400' : 'text-sp-primary'
                   }`}
                 >
                   {effective.unmigrated
@@ -1044,7 +1050,7 @@ export const Favorites: React.FC = () => {
                       onDelete={() => handleDeleteFolder(folder)}
                     />
                     {expanded && group.length > 0 && (
-                      <ul className="ml-6 pl-4 border-l-2 border-blue-200 space-y-3">
+                      <ul className="ml-6 pl-4 border-l-2 border-sp-border-strong space-y-3">
                         {group.map(renderFavoriteCard)}
                       </ul>
                     )}

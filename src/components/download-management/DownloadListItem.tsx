@@ -129,10 +129,7 @@ export const DownloadListItem: React.FC<DownloadListItemProps> = ({
   };
 
   return (
-    <div
-      role="listitem"
-      className="bg-white border-[1px] border-gray-300 rounded-md flex overflow-hidden"
-    >
+    <div role="listitem" className="sp-panel flex overflow-hidden">
       <a
         href={
           t.post.user?.screenName && t.post.id
@@ -170,7 +167,7 @@ export const DownloadListItem: React.FC<DownloadListItemProps> = ({
           title={`跳转到 ${t.post.user?.name || t.post.user?.screenName || '未知用户'} 的主页`}
           target="_blank"
           rel="noreferrer"
-          className="text-xs flex items-center space-x-1 w-fit text-ant-color-text-secondary bg-gray-100 p-1 rounded-full pr-2 overflow-hidden"
+          className="text-xs flex items-center space-x-1 w-fit text-ant-color-text-secondary bg-sp-surface-2 p-1 rounded-full pr-2 overflow-hidden"
         >
           <Avatar src={t.post.user?.avatar} size={20} />
           <span>{t.post.user?.name || '未知用户'}</span>

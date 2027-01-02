@@ -22,7 +22,7 @@ const InfoRow: React.FC<{
   label: string;
   children: React.ReactNode;
 }> = ({ icon, label, children }) => (
-  <div className="flex items-start gap-3 py-3 border-b-[1px] border-gray-100 last:border-b-0">
+  <div className="flex items-start gap-3 py-3 border-b-[1px] border-sp-border last:border-b-0">
     <span className="text-ant-color-primary mt-0.5">{icon}</span>
     <span className="text-ant-color-text-secondary w-28 shrink-0">{label}</span>
     <div className="min-w-0 flex-1 [&_a]:underline break-all">{children}</div>
@@ -48,7 +48,7 @@ export const About: React.FC = () => {
     <div className="px-6 pb-8">
       <PageHeader />
 
-      <section className="bg-white border-[1px] border-gray-300 rounded-md p-6 mb-4 flex items-center gap-5">
+      <section className="sp-panel p-6 mb-4 flex items-center gap-5">
         <img
           src={Logo}
           className="w-20 h-20 rounded-2xl shadow-sm shrink-0"
@@ -67,10 +67,7 @@ export const About: React.FC = () => {
         </div>
       </section>
 
-      <section
-        className="bg-white border-[1px] border-gray-300 rounded-md p-6 mb-4"
-        aria-label="项目信息"
-      >
+      <section className="sp-panel p-6 mb-4" aria-label="项目信息">
         <h3 className="font-bold text-lg mb-2">项目信息</h3>
         <InfoRow icon={<TagOutlined />} label="版本号">
           <span>{DISPLAY_VERSION}</span>
@@ -82,10 +79,7 @@ export const About: React.FC = () => {
         </InfoRow>
       </section>
 
-      <section
-        className="bg-white border-[1px] border-gray-300 rounded-md p-6"
-        aria-label="作者与仓库"
-      >
+      <section className="sp-panel p-6" aria-label="作者与仓库">
         <h3 className="font-bold text-lg mb-2">作者与仓库</h3>
         <InfoRow icon={<UserOutlined />} label="原作者">
           <ExternalLink href="https://github.com/MiningCattiva">

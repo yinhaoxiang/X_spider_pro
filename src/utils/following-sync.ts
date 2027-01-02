@@ -1,3 +1,7 @@
+import {
+  beginAccountBoundOperation,
+  endAccountBoundOperation,
+} from './account-guard';
 import { FollowingUser } from '../interfaces/FollowingUser';
 import { useFollowingStore } from '../stores/following';
 import { computeFollowingChanges } from './following-history';
@@ -54,6 +58,19 @@ function formatRateLimitMessage(reset?: number): string {
 }
 
 export async function syncFollowing(params: {
+  mode: FollowingSyncMode;
+  signal?: AbortSignal;
+  onProgress?: (progress: FollowingSyncProgress) => void;
+}): Promise<FollowingSyncResult> {
+  beginAccountBoundOperation();
+  try {
+    return await syncFollowingInternal(params);
+  } finally {
+    endAccountBoundOperation();
+  }
+}
+
+async function syncFollowingInternal(params: {
   mode: FollowingSyncMode;
   signal?: AbortSignal;
   onProgress?: (progress: FollowingSyncProgress) => void;

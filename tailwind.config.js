@@ -4,6 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
+        sp: {
+          bg: 'var(--sp-bg)',
+          side: 'var(--sp-side-bg)',
+          surface: 'var(--sp-surface)',
+          'surface-2': 'var(--sp-surface-2)',
+          'surface-hover': 'var(--sp-surface-hover)',
+          border: 'var(--sp-border)',
+          'border-strong': 'var(--sp-border-strong)',
+          primary: 'var(--sp-primary)',
+          'primary-soft': 'var(--sp-primary-soft)',
+          text: 'var(--sp-text)',
+          muted: 'var(--sp-text-muted)',
+        },
         'ant-blue': 'var(--ant-blue)',
         'ant-purple': 'var(--ant-purple)',
         'ant-cyan': 'var(--ant-cyan)',

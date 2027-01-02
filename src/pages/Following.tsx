@@ -270,7 +270,7 @@ export const Following: React.FC = () => {
       </div>
 
       {progress && (
-        <div className="bg-white border-[1px] border-gray-300 rounded-md p-3 mb-4">
+        <div className="sp-panel p-3 mb-4">
           <div className="flex items-center justify-between text-sm mb-2">
             <span>
               {syncMode === 'update' ? '检查更新中' : '完整校验中'}：已检查{' '}
@@ -342,7 +342,7 @@ export const Following: React.FC = () => {
       </div>
 
       {users.length === 0 && !syncing ? (
-        <div className="bg-white border-[1px] border-gray-300 rounded-md p-8 text-center text-ant-color-text-secondary">
+        <div className="sp-panel p-8 text-center text-ant-color-text-secondary">
           <p className="mb-3">暂无本地关注列表，点击「检查更新」首次加载。</p>
           <Button type="primary" onClick={() => handleSync('update')}>
             首次加载
@@ -357,10 +357,8 @@ export const Following: React.FC = () => {
               return (
                 <li
                   key={user.id}
-                  className={`bg-white border-[1px] rounded-md p-4 ${
-                    checked
-                      ? 'border-blue-400 bg-blue-50/30'
-                      : 'border-gray-300'
+                  className={`sp-panel p-4 ${
+                    checked ? 'border-sp-border-strong bg-sp-primary-soft' : ''
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -372,7 +370,7 @@ export const Following: React.FC = () => {
                     <div className="min-w-0 flex-1">
                       <p className="font-bold truncate">
                         {user.name || '未知用户'}
-                        <span className="text-gray-400 font-normal">
+                        <span className="text-sp-muted font-normal">
                           {' '}
                           @{user.screenName}
                         </span>
@@ -479,7 +477,7 @@ export const Following: React.FC = () => {
                   <Avatar src={item.avatar} size={28} alt="头像" />
                   <span className="truncate">
                     {item.name || '未知用户'}{' '}
-                    <span className="text-gray-400">@{item.screenName}</span>
+                    <span className="text-sp-muted">@{item.screenName}</span>
                   </span>
                   <span className="ml-auto text-xs text-ant-color-text-secondary shrink-0">
                     {dayjs(item.at).format('MM-DD HH:mm')}

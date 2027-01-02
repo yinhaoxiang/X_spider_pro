@@ -12,6 +12,7 @@ import {
   SerializedDownloadFilter,
   serializeDownloadFilter,
 } from '../utils/download-filter';
+import { getActiveAccountScope } from './accounts';
 import { createTauriFileStorage } from './persist/tauri-file-storage';
 
 type UserIdentity = Pick<TwitterUser, 'id' | 'screenName'>;
@@ -328,8 +329,9 @@ export const useFavoritesStore = create(
     }),
     {
       name: 'favorites',
-      storage: createTauriFileStorage(),
+      storage: createTauriFileStorage(getActiveAccountScope),
       version: 4,
+      skipHydration: true,
       migrate: (persistedState) => {
         const state = (persistedState ?? {}) as Partial<FavoritesStore>;
         const folders = (

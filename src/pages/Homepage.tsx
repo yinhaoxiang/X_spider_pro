@@ -220,7 +220,7 @@ export const Homepage: React.FC = () => {
               <DownloadController />
               <section
                 aria-label="用户信息"
-                className="bg-white border-[1px] border-gray-300 rounded-md mt-4 p-4 flex items-center gap-4 flex-wrap"
+                className="sp-panel mt-4 p-4 flex items-center gap-4 flex-wrap"
               >
                 <span className="sr-only" role="status">
                   用户信息加载完成，当前搜索用户：
@@ -228,7 +228,7 @@ export const Homepage: React.FC = () => {
                 </span>
                 <a
                   title="跳转到主页"
-                  className="flex items-center focus:outline !outline-4 !outline-cyan-200"
+                  className="flex items-center focus:outline !outline-4 !outline-cyan-500"
                   href={
                     userInfo.data.screenName
                       ? buildUserUrl(userInfo.data.screenName)
@@ -243,7 +243,7 @@ export const Homepage: React.FC = () => {
                   <div className="ml-2">
                     <p>
                       {userInfo.data.name || '未知用户'}
-                      <span className="text-gray-400">
+                      <span className="text-sp-muted">
                         （共 {userInfo.data.mediaCount || 0} 个媒体）
                       </span>
                     </p>

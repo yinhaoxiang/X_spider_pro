@@ -1,9 +1,9 @@
 /* eslint-disable react/prop-types */
-import { CloseCircleFilled, LoadingOutlined } from '@ant-design/icons';
 import { useMount } from 'ahooks';
 import { ConfigProvider, App as AntApp } from 'antd';
 import zhCN from 'antd/locale/zh_CN';
-import React from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { BootScreen } from './components/BootScreen';
 import { SideBar } from './components/SideBar';
 import { ANTD_THEME } from './constants/antd-theme';
 import { useBootstrap } from './hooks/useBootstrap';
@@ -32,7 +32,7 @@ const AppInternal: React.FC = () => {
 
   return (
     <div
-      className="bg-gray-50 w-full h-full overflow-auto"
+      className="sp-app-bg w-full h-full overflow-auto"
       ref={scrollRef}
       onScroll={onScroll}
     >
@@ -49,7 +49,38 @@ const AppInternal: React.FC = () => {
 };
 
 export const App: React.FC = () => {
-  const { ready, error } = useBootstrap();
+  const { ready, error, stage } = useBootstrap();
+  const [shownAt, setShownAt] = useState<number | null>(null);
+  const [bootPhase, setBootPhase] = useState<'visible' | 'finishing' | 'gone'>(
+    'visible',
+  );
+  const onBootShown = useCallback(
+    () => setShownAt((value) => value ?? Date.now()),
+    [],
+  );
+
+  // 窗口 show 回调异常时仍能结束启动画面
+  useEffect(() => {
+    const timer = setTimeout(() => onBootShown(), 1200);
+    return () => clearTimeout(timer);
+  }, [onBootShown]);
+
+  // 从窗口显示开始计时：启动很快时仍展示完整引导序列，慢启动不额外等待
+  useEffect(() => {
+    if (!ready || shownAt === null) return;
+    const elapsed = Date.now() - shownAt;
+    const timer = setTimeout(
+      () => setBootPhase('finishing'),
+      Math.max(0, 1600 - elapsed),
+    );
+    return () => clearTimeout(timer);
+  }, [ready, shownAt]);
+
+  useEffect(() => {
+    if (bootPhase !== 'finishing') return;
+    const timer = setTimeout(() => setBootPhase('gone'), 560);
+    return () => clearTimeout(timer);
+  }, [bootPhase]);
 
   return (
     <ConfigProvider
@@ -58,25 +89,17 @@ export const App: React.FC = () => {
       locale={zhCN}
     >
       <AntApp>
-        <div className="css-var-r0 select-none text-gray-800 relative w-screen h-screen flex flex-col overflow-hidden">
-          {!ready && (
-            <div className="w-screen h-screen flex flex-col items-center justify-center">
-              {!error && (
-                <>
-                  <LoadingOutlined className="text-5xl text-ant-color-primary" />
-                  <p className="mt-4 text-xl">应用启动中，请稍候...</p>
-                </>
-              )}
-              {error && (
-                <>
-                  <CloseCircleFilled className="text-5xl text-ant-color-error" />
-                  <p className="mt-4 text-xl">应用启动失败，请尝试重启应用</p>
-                  <p className="text-gray-600 mt-2">{error || '未知错误'}</p>
-                </>
-              )}
-            </div>
-          )}
+        <div className="css-var-r0 sp-app-bg select-none text-sp-text relative w-screen h-screen flex flex-col overflow-hidden">
           {ready && <AppInternal />}
+          {bootPhase !== 'gone' && (
+            <BootScreen
+              stage={stage}
+              error={error}
+              finishing={bootPhase === 'finishing'}
+              active={shownAt !== null}
+              onShown={onBootShown}
+            />
+          )}
         </div>
       </AntApp>
     </ConfigProvider>

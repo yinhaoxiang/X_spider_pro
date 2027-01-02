@@ -7,7 +7,7 @@ export const TemplateExample: React.FC<{
   value?: string;
 }> = ({ value }) => {
   return (
-    <section className="text-gray-600 text-xs mt-4">
+    <section className="text-sp-muted text-xs mt-4">
       <strong>输出示例：</strong>
       <span>
         {resolveVariables(value || '', EXAMPLE_FILE_NAME_TEMPLATE_DATA)}

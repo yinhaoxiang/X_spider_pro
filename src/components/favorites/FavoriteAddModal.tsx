@@ -64,7 +64,7 @@ export const FavoriteAddModal: React.FC<FavoriteAddModalProps> = ({
           <div className="min-w-0">
             <p className="font-bold truncate">
               {user.name || '未知用户'}{' '}
-              <span className="text-gray-400 font-normal">
+              <span className="text-sp-muted font-normal">
                 @{user.screenName}
               </span>
             </p>

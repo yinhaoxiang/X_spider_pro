@@ -1,29 +1,42 @@
 import { useEffect, useState } from 'react';
 import { aria2 } from '../utils/aria2';
+import { bootstrapAccounts } from '../utils/account-switch';
 import { useFavoritesStore } from '../stores/favorites';
 import { useFollowingStore } from '../stores/following';
+
+/** 启动阶段，BootScreen 按真实进度展示 */
+export type BootStage =
+  | 'runtime'
+  | 'accounts'
+  | 'account-data'
+  | 'aria'
+  | 'ready';
 
 export function useBootstrap() {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
+  const [stage, setStage] = useState<BootStage>('runtime');
 
   useEffect(() => {
     (async () => {
       interface BootConfig {
-        name: string;
+        name: BootStage;
         fn: () => Promise<void>;
       }
       const flows: BootConfig[] = [
         {
-          name: 'favorites',
+          name: 'accounts',
           async fn() {
-            await useFavoritesStore.persist.rehydrate();
+            await bootstrapAccounts();
           },
         },
         {
-          name: 'following',
+          name: 'account-data',
           async fn() {
-            await useFollowingStore.persist.rehydrate();
+            await Promise.all([
+              useFavoritesStore.persist.rehydrate(),
+              useFollowingStore.persist.rehydrate(),
+            ]);
           },
         },
         {
@@ -42,6 +55,7 @@ export function useBootstrap() {
       for (const item of flows) {
         try {
           log.info(`Boot ${item.name}`);
+          setStage(item.name);
           await item.fn();
         } catch (err: any) {
           log.error(`UI Boot error name=${item.name}`, err);
@@ -50,9 +64,10 @@ export function useBootstrap() {
         }
       }
 
+      setStage('ready');
       setReady(true);
     })();
   }, []);
 
-  return { ready, error };
+  return { ready, error, stage };
 }

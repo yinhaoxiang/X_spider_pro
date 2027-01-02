@@ -24,9 +24,9 @@ export const TaskActions: React.FC<TaskActionsProps> = ({ actions }) => {
             aria-label={action.name}
             title={action.name}
             className={clsx(
-              'bg-transparent transition-colors space-x-1 hover:text-gray-500',
-              action.primary && 'text-blue-500 hover:!text-blue-400',
-              action.danger && 'text-red-500 hover:!text-red-400',
+              'bg-transparent transition-colors space-x-1 hover:text-sp-primary',
+              action.primary && 'text-sp-primary hover:!text-sp-text',
+              action.danger && 'text-red-400 hover:!text-red-300',
             )}
           >
             <span>{action.icon}</span>

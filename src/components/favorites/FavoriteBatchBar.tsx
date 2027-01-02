@@ -108,7 +108,7 @@ export const FavoriteBatchBar: React.FC<FavoriteBatchBarProps> = ({
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   return (
-    <div className="shrink-0 mt-3 bg-white border-[1px] border-gray-300 rounded-md p-4">
+    <div className="sp-panel shrink-0 mt-3 p-4 bg-sp-primary-soft border-sp-border-strong">
       <div className="flex flex-wrap items-center gap-3">
         <Space size={12}>
           <Checkbox

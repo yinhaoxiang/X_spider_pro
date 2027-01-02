@@ -52,12 +52,12 @@ export const FavoriteFolderCard: React.FC<FavoriteFolderCardProps> = ({
 
   return (
     <div
-      className={`flex items-center gap-3 p-4 rounded-md border-[1px] ${
+      className={`sp-panel flex items-center gap-3 p-4 ${
         expandDisabled ? 'cursor-default' : 'cursor-pointer'
       } transition-colors ${
         selected
-          ? 'bg-blue-100/80 border-blue-400'
-          : 'bg-blue-50/70 border-blue-200 hover:bg-blue-50'
+          ? 'bg-sp-primary-soft border-sp-border-strong'
+          : 'hover:bg-sp-surface-hover'
       }`}
       onClick={() => {
         if (!expandDisabled) onToggleExpand();
@@ -70,12 +70,12 @@ export const FavoriteFolderCard: React.FC<FavoriteFolderCardProps> = ({
         title={isEmpty ? '该收藏夹暂无收藏' : '整体选中/取消该收藏夹'}
         className={`shrink-0 w-[18px] h-[18px] rounded-full flex items-center justify-center border-2 ${
           isEmpty ? 'opacity-40 cursor-not-allowed' : ''
-        } ${
+        }         ${
           selectionState === 'all'
-            ? 'bg-blue-500 border-blue-500 text-white'
+            ? 'bg-sp-primary border-sp-primary text-sp-bg'
             : selectionState === 'partial'
-              ? 'bg-white border-blue-500'
-              : 'bg-white border-gray-400'
+              ? 'bg-sp-surface border-sp-primary'
+              : 'bg-sp-surface border-sp-muted'
         }`}
         onClick={(e) => {
           e.stopPropagation();
@@ -85,7 +85,7 @@ export const FavoriteFolderCard: React.FC<FavoriteFolderCardProps> = ({
         {selectionState === 'all' ? (
           <CheckOutlined className="text-[10px]" />
         ) : selectionState === 'partial' ? (
-          <span className="w-2 h-2 rounded-full bg-blue-500" />
+          <span className="w-2 h-2 rounded-full bg-sp-primary" />
         ) : null}
       </button>
       <Button
@@ -105,11 +105,11 @@ export const FavoriteFolderCard: React.FC<FavoriteFolderCardProps> = ({
           onToggleExpand();
         }}
       />
-      <FolderFilled className="text-blue-500 shrink-0" />
+      <FolderFilled className="text-sp-primary shrink-0" />
       <div className="shrink-0">
         <div>
           <span className="font-bold">{folder.name}</span>
-          <span className="text-gray-400 font-normal ml-1">
+          <span className="text-sp-muted font-normal ml-1">
             ({favorites.length})
           </span>
         </div>

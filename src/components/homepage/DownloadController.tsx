@@ -37,7 +37,7 @@ export const DownloadController: React.FC = () => {
   };
 
   return (
-    <section className="p-4 bg-white rounded-md mt-3 border-[1px]">
+    <section className="sp-panel p-4 mt-3">
       <h2 className="font-bold mb-4">下载配置</h2>
       <DownloadFilterForm value={filter} onChange={setFilter} />
       <hr className="my-4" />
